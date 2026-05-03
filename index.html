@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brandly Studio. Predictable B2B pipeline on autopilot.</title>
+<meta name="description" content="Brandly Studio builds done-for-you cold email and LinkedIn outbound systems for B2B service businesses. $500K+ in pipeline generated for clients." />
+<meta property="og:title" content="Brandly Studio. Predictable B2B pipeline on autopilot." />
+<meta property="og:description" content="Done-for-you cold email and LinkedIn systems that put qualified meetings on your calendar." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+</div>
+
+<!-- Animated background canvas -->
+<canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Page intro overlay -->
+<div class="intro-overlay" id="introOverlay">
+  <div class="intro-mark">
+    <span class="intro-letter">B</span><span class="intro-letter">r</span><span class="intro-letter">a</span><span class="intro-letter">n</span><span class="intro-letter">d</span><span class="intro-letter">l</span><span class="intro-letter">y</span><span class="intro-letter">&nbsp;</span><span class="intro-letter">S</span><span class="intro-letter">t</span><span class="intro-letter">u</span><span class="intro-letter">d</span><span class="intro-letter">i</span><span class="intro-letter">o</span>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo" data-magnetic>
+      <img src="assets/logo.png" alt="Brandly Studio" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+      <span class="logo-mark" style="display:none;"></span>
+      <span class="logo-text">brandly<span class="logo-accent">studio</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#process" data-cursor="pointer">Process</a>
+      <a href="#results" data-cursor="pointer">Results</a>
+      <a href="#pricing" data-cursor="pointer">Pricing</a>
+      <a href="#guarantee" data-cursor="pointer">Guarantee</a>
+      <a href="#faq" data-cursor="pointer">FAQ</a>
+    </div>
+    <a href="https://calendly.com/brandlystudio/growthcall" target="_blank" rel="noopener" class="btn btn-primary nav-cta" data-magnetic data-cursor="pointer">
+      <span>Book a call</span> <span class="arrow">&rarr;</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="badge reveal-up">
+      <span class="pulse"></span>
+      Trusted by B2B service founders and growth teams
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line"><span class="word">Predictable</span> <span class="word">B2B</span> <span class="word">pipeline,</span></span>
+      <span class="line"><span class="word grad">powered</span> <span class="word grad">by</span> <span class="word grad">AI</span> <span class="word grad">outbound.</span></span>
+    </h1>
+
+    <p class="hero-sub reveal-up">
+      Done-for-you cold email and LinkedIn that books qualified meetings on your calendar. $500K+ in pipeline already built.
+    </p>
+
+    <div class="hero-cta reveal-up">
+      <a href="https://calendly.com/brandlystudio/growthcall" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-magnetic data-cursor="pointer">
+        <span>Book your free strategy call</span> <span class="arrow">&rarr;</span>
+      </a>
+      <a href="#results" class="btn btn-ghost btn-lg" data-cursor="pointer">
+        <span class="play-dot"></span> See client results
+      </a>
+    </div>
+
+    <div class="hero-stats reveal-up">
+      <div class="stat" data-cursor="pointer">
+        <div class="stat-num" data-count="500" data-prefix="$" data-suffix="K+">$0</div>
+        <div class="stat-label">Total pipeline generated for clients</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat" data-cursor="pointer">
+        <div class="stat-num" data-count="108" data-prefix="$" data-suffix="K">$0</div>
+        <div class="stat-label">Closed in 60 days for Global Growth Networks</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat" data-cursor="pointer">
+        <div class="stat-num" data-count="116">0</div>
+        <div class="stat-label">Qualified leads in 90 days, Liberty Bay Capital</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating live cards -->
+  <div class="float-card float-card-1" data-tilt>
+    <div class="fc-header">
+      <span class="fc-dot"></span> LIVE CAMPAIGN
+    </div>
+    <div class="fc-row"><span>Sent</span><strong class="fc-num" data-count="13700" data-format="k">0</strong></div>
+    <div class="fc-row"><span>Reply rate</span><strong class="green">5.05%</strong></div>
+    <div class="fc-row"><span>Opportunities</span><strong class="fc-num" data-count="116">0</strong></div>
+    <div class="fc-bar"><div class="fc-bar-fill"></div></div>
+  </div>
+
+  <div class="float-card float-card-2" data-tilt>
+    <div class="fc-mini-title">New booking</div>
+    <div class="fc-mini-body">"Happy to chat. Thursday at 3pm works."</div>
+    <div class="fc-mini-meta">Founder, US PE firm  &middot;  2 min ago</div>
+  </div>
+
+  <div class="hero-scroll-cue">
+    <span>Scroll</span>
+    <span class="hsc-line"></span>
+  </div>
+</section>
+
+<!-- TRUSTED BY MARQUEE -->
+<section class="marquee-section" id="trusted">
+  <div class="marquee-label">B2B service businesses we've driven outbound for</div>
+  <div class="marquee" id="marquee">
+    <div class="marquee-track">
+      <span>PPC agencies</span><span class="m-dot"></span>
+      <span>Google Ads agencies</span><span class="m-dot"></span>
+      <span>Digital marketing agencies</span><span class="m-dot"></span>
+      <span>Growth marketing agencies</span><span class="m-dot"></span>
+      <span>Private equity firms</span><span class="m-dot"></span>
+      <span>Healthcare SaaS</span><span class="m-dot"></span>
+      <span>PPC agencies</span><span class="m-dot"></span>
+      <span>Google Ads agencies</span><span class="m-dot"></span>
+      <span>Digital marketing agencies</span><span class="m-dot"></span>
+      <span>Growth marketing agencies</span><span class="m-dot"></span>
+      <span>Private equity firms</span><span class="m-dot"></span>
+      <span>Healthcare SaaS</span><span class="m-dot"></span>
+      <span>PPC agencies</span><span class="m-dot"></span>
+      <span>Google Ads agencies</span><span class="m-dot"></span>
+      <span>Digital marketing agencies</span><span class="m-dot"></span>
+      <span>Growth marketing agencies</span><span class="m-dot"></span>
+      <span>Private equity firms</span><span class="m-dot"></span>
+      <span>Healthcare SaaS</span><span class="m-dot"></span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section problem-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal-up"><span class="eyebrow-dash"></span> The problem</div>
+      <h2 class="section-title reveal-up">Outbound is broken for most B2B teams.</h2>
+      <p class="section-sub reveal-up">
+        Either you're burning cash on SDRs that produce 5 conversations a day, or you're stitching together tools that never quite click. Sound familiar?
+      </p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card" data-tilt data-cursor="pointer">
+        <div class="problem-icon">$</div>
+        <h3>Expensive and slow</h3>
+        <p>2-8 SDRs at $3K-$5K per month each, plus a stack of data tools that mostly sit unused.</p>
+      </div>
+      <div class="problem-card" data-tilt data-cursor="pointer">
+        <div class="problem-icon">&#9201;</div>
+        <h3>Painfully slow output</h3>
+        <p>Manual prospecting caps reps at 5-10 real conversations per hour. You can't grow on a human bottleneck.</p>
+      </div>
+      <div class="problem-card" data-tilt data-cursor="pointer">
+        <div class="problem-icon">&#9889;</div>
+        <h3>Disconnected channels</h3>
+        <p>Email here, LinkedIn there, CRM somewhere else. Inconsistent messaging, zero nurturing.</p>
+      </div>
+      <div class="problem-card" data-tilt data-cursor="pointer">
+        <div class="problem-icon">&#9678;</div>
+        <h3>Blind to buying intent</h3>
+        <p>You chase cold prospects while the people actually researching your category slip through the cracks.</p>
+      </div>
+      <div class="problem-card" data-tilt data-cursor="pointer">
+        <div class="problem-icon">&#8593;</div>
+        <h3>Unpredictable CAC</h3>
+        <p>Some months feast, most months famine. Customer acquisition cost balloons. Forecasting becomes guesswork.</p>
+      </div>
+      <div class="problem-card" data-tilt data-cursor="pointer">
+        <div class="problem-icon">&infin;</div>
+        <h3>Can't grow without bleeding</h3>
+        <p>Want 2x more leads? Hire 2x more SDRs. The math breaks down fast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section solution-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal-up"><span class="eyebrow-dash"></span> The solution</div>
+      <h2 class="section-title reveal-up">
+        Email, LinkedIn, and intent data,<br/><span class="grad">working as one engine.</span>
+      </h2>
+      <p class="section-sub reveal-up">
+        We double your qualified leads while cutting CAC. The system runs multi-channel outbound on top of intent data and AI personalization, so the right person hears from you at the right moment.
+      </p>
+    </div>
+
+    <div class="solution-grid">
+      <div class="solution-card" data-tilt data-cursor="pointer">
+        <div class="sol-num">01</div>
+        <div class="sol-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m2 7 10 6 10-6"/>
+          </svg>
+        </div>
+        <h3>Email outbound</h3>
+        <p>High-volume, hyper-personalized campaigns with proper deliverability. Up to 40,000 sends per month per client.</p>
+        <ul class="sol-list">
+          <li>Domain and inbox infrastructure</li>
+          <li>Apollo plus Clay enrichment</li>
+          <li>5-step sequences with A/B testing</li>
+        </ul>
+      </div>
+
+      <div class="solution-card" data-tilt data-cursor="pointer">
+        <div class="sol-num">02</div>
+        <div class="sol-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="3"/>
+            <path d="M8 10v8M8 7v.01M12 18v-5M16 18v-3a2 2 0 0 0-4 0"/>
+          </svg>
+        </div>
+        <h3>LinkedIn outreach</h3>
+        <p>Multi-thread DM sequences that open conversations first, then book the call. No pitch-slap in message one.</p>
+        <ul class="sol-list">
+          <li>Persona-targeted prospecting</li>
+          <li>3-5 message warm cadence</li>
+          <li>Layered with email for 2x reply rates</li>
+        </ul>
+      </div>
+
+      <div class="solution-card" data-tilt data-cursor="pointer">
+        <div class="sol-num">03</div>
+        <div class="sol-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>
+          </svg>
+        </div>
+        <h3>Intent signal tracking</h3>
+        <p>Catch the prospects researching your category right now. Land in their inbox before competitors do.</p>
+        <ul class="sol-list">
+          <li>Buying signal detection</li>
+          <li>Website visitor identification</li>
+          <li>Triggered re-engagement sequences</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS, scroll-pinned -->
+<section class="section process-section" id="process">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal-up"><span class="eyebrow-dash"></span> Our process</div>
+      <h2 class="section-title reveal-up">From zero to booked meetings,<br/>in <span class="grad">4 dialed-in phases.</span></h2>
+      <p class="section-sub reveal-up">Every client gets the same battle-tested system. No guesswork. No "we'll figure it out as we go."</p>
+    </div>
+
+    <div class="process-pin" id="processPin">
+      <div class="process-list">
+        <div class="proc-step active" data-step="1">
+          <div class="proc-num">01</div>
+          <div class="proc-body">
+            <h4>Infrastructure setup</h4>
+            <p>Domains, inboxes, Instantly and Smartlead configured for max deliverability. Your main domain stays untouched.</p>
+          </div>
+        </div>
+        <div class="proc-step" data-step="2">
+          <div class="proc-num">02</div>
+          <div class="proc-body">
+            <h4>GTM research and ICP</h4>
+            <p>Deep market research, TAM mapping, ICP validation with personas plus pain points pulled from real conversations.</p>
+          </div>
+        </div>
+        <div class="proc-step" data-step="3">
+          <div class="proc-num">03</div>
+          <div class="proc-body">
+            <h4>Lead gen, copy, offers</h4>
+            <p>Account sourcing, targeting keywords, lead enrichment. Front-end offers and copy in your voice, not ours.</p>
+          </div>
+        </div>
+        <div class="proc-step" data-step="4">
+          <div class="proc-num">04</div>
+          <div class="proc-body">
+            <h4>Launch and book</h4>
+            <p>Execution, monitoring, appointment booking, plus nurture for the warm-not-ready leads. Calls land on your calendar.</p>
+          </div>
+        </div>
+        <div class="process-rail"><div class="process-rail-fill" id="processRailFill"></div></div>
+      </div>
+
+      <div class="process-visual" id="processVisual">
+        <div class="pv-window">
+          <div class="pv-titlebar">
+            <span></span><span></span><span></span>
+            <div class="pv-url">brandlystudio<span class="pv-url-sub">/pipeline</span></div>
+          </div>
+          <div class="pv-body" id="pvBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="section results-section" id="results">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal-up"><span class="eyebrow-dash"></span> Real results</div>
+      <h2 class="section-title reveal-up">The system<br/><span class="grad">already paid for itself</span><br/>for these B2B teams.</h2>
+    </div>
+
+    <div class="case-tabs" role="tablist">
+      <button class="case-tab active" data-case="ggn" data-cursor="pointer">Global Growth Networks</button>
+      <button class="case-tab" data-case="liberty" data-cursor="pointer">Liberty Bay Capital</button>
+      <button class="case-tab" data-case="bolton" data-cursor="pointer">The Bolton Agency</button>
+      <button class="case-tab" data-case="diamond" data-cursor="pointer">Diamond+ Agency</button>
+    </div>
+
+    <div class="case-card" id="caseCard"></div>
+
+    <div class="results-grid">
+      <div class="rs-card" data-tilt>
+        <div class="rs-num" data-count="116">0</div>
+        <div class="rs-label">Qualified leads in 90 days for Liberty Bay Capital</div>
+      </div>
+      <div class="rs-card" data-tilt>
+        <div class="rs-num" data-count="108" data-prefix="$" data-suffix="K">0</div>
+        <div class="rs-label">Closed in 60 days for Global Growth Networks</div>
+      </div>
+      <div class="rs-card" data-tilt>
+        <div class="rs-num" data-count="48">0</div>
+        <div class="rs-label">Qualified leads in 70 days for Diamond+ Agency</div>
+      </div>
+      <div class="rs-card" data-tilt>
+        <div class="rs-num" data-count="16">0</div>
+        <div class="rs-label">Qualified leads in 7 days for The Bolton Agency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section compare-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal-up"><span class="eyebrow-dash"></span> The math</div>
+      <h2 class="section-title reveal-up">In-house SDRs vs Brandly Studio.</h2>
+      <p class="section-sub reveal-up">Same goal. Wildly different cost structure.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card compare-bad" data-tilt>
+        <div class="cc-tag">In-house SDR team</div>
+        <div class="cc-price">$15K - 40K<span class="cc-period">/month</span></div>
+        <ul class="cc-list">
+          <li><span class="x">&times;</span> 2-8 SDR salaries plus benefits</li>
+          <li><span class="x">&times;</span> Apollo, Outreach, Salesloft licenses</li>
+          <li><span class="x">&times;</span> Hiring, training, ramp time of 90 days</li>
+          <li><span class="x">&times;</span> Rep churn every 12-18 months</li>
+          <li><span class="x">&times;</span> 5-10 conversations per rep per hour</li>
+          <li><span class="x">&times;</span> Manager overhead on top</li>
+        </ul>
+      </div>
+
+      <div class="compare-card compare-good featured" data-tilt>
+        <div class="cc-tag">Brandly Studio</div>
+        <div class="cc-price">$1.5K - 3.5K<span class="cc-period">/month</span></div>
+        <ul class="cc-list">
+          <li><span class="check">&#10003;</span> Done-for-you cold email and LinkedIn</li>
+          <li><span class="check">&#10003;</span> Up to 40,000 sends per month</li>
+          <li><span class="check">&#10003;</span> Live in 14-21 days, not 90</li>
+          <li><span class="check">&#10003;</span> Booked appointments, not vanity opens</li>
+          <li><span class="check">&#10003;</span> Zero hiring, zero ramp, zero churn</li>
+          <li><span class="check">&#10003;</span> Real proof: $500K+ in pipeline already</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal-up"><span class="eyebrow-dash"></span> Pricing</div>
+      <h2 class="section-title reveal-up">Pick a tier. <span class="grad">We handle the rest.</span></h2>
+      <p class="section-sub reveal-up">All-in pricing. Service retainer plus tech stack. No surprise invoices.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card" data-tilt>
+        <div class="pc-tier">Tier 1, Testing</div>
+        <div class="pc-price">
+          <span class="pc-amount">$1,540</span>
+          <span class="pc-period">/month</span>
+        </div>
+        <div class="pc-meta">$1,000 retainer plus $540 tech stack</div>
+        <ul class="pc-features">
+          <li><span class="check">&#10003;</span> 2,000 ICP contacts per month</li>
+          <li><span class="check">&#10003;</span> ~8,000 emails per month</li>
+          <li><span class="check">&#10003;</span> 5 domains, 15 inboxes</li>
+          <li><span class="check">&#10003;</span> Apollo plus Clay enrichment</li>
+          <li><span class="check">&#10003;</span> Email copy and sequences</li>
+          <li><span class="check">&#10003;</span> Appointment setting</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline btn-block" data-cursor="pointer">Start with Tier 1</a>
+      </div>
+
+      <div class="price-card featured" data-tilt>
+        <div class="pc-tag"><span class="pulse"></span> Most popular</div>
+        <div class="pc-tier">Tier 2, Starter</div>
+        <div class="pc-price">
+          <span class="pc-amount">$2,435</span>
+          <span class="pc-period">/month</span>
+        </div>
+        <div class="pc-meta">$1,500 retainer plus $935 tech stack</div>
+        <ul class="pc-features">
+          <li><span class="check">&#10003;</span> 5,000 ICP contacts per month</li>
+          <li><span class="check">&#10003;</span> ~20,000 emails per month</li>
+          <li><span class="check">&#10003;</span> 10 domains, 30 inboxes</li>
+          <li><span class="check">&#10003;</span> Apollo plus advanced Clay enrichment</li>
+          <li><span class="check">&#10003;</span> A/B-tested copy plus variations</li>
+          <li><span class="check">&#10003;</span> LinkedIn automation</li>
+          <li><span class="check">&#10003;</span> Priority appointment setting</li>
+          <li><span class="check">&#10003;</span> Weekly strategy calls</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-block" data-magnetic data-cursor="pointer">Start with Tier 2</a>
+      </div>
+
+      <div class="price-card" data-tilt>
+        <div class="pc-tier">Tier 3, Pro</div>
+        <div class="pc-price">
+          <span class="pc-amount">$3,545</span>
+          <span class="pc-period">/month</span>
+        </div>
+        <div class="pc-meta">$2,000 retainer plus $1,545 tech stack</div>
+        <ul class="pc-features">
+          <li><span class="check">&#10003;</span> 10,000 ICP contacts per month</li>
+          <li><span class="check">&#10003;</span> ~40,000 emails per month</li>
+          <li><span class="check">&#10003;</span> 20 domains, 60 inboxes</li>
+          <li><span class="check">&#10003;</span> Apollo, Lead Scraper, Clay Pro</li>
+          <li><span class="check">&#10003;</span> Multi-angle copy and offer testing</li>
+          <li><span class="check">&#10003;</span> Full LinkedIn outbound</li>
+          <li><span class="check">&#10003;</span> Dedicated appointment setter</li>
+          <li><span class="check">&#10003;</span> Weekly plus monthly reporting</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline btn-block" data-cursor="pointer">Start with Tier 3</a>
+      </div>
+    </div>
+
+    <div class="pricing-note">
+      <span class="pn-icon"></span>
+      2-month minimum commitment. Full LinkedIn outbound included on the Pro tier.
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section guarantee-section" id="guarantee">
+  <div class="container">
+    <div class="guarantee-box" data-tilt>
+      <div class="g-glow"></div>
+      <div class="g-left">
+        <div class="eyebrow reveal-up"><span class="eyebrow-dash"></span> Our guarantee</div>
+        <h2 class="g-title reveal-up">Get your investment back in 60 days. <span class="grad">Or we keep working free.</span></h2>
+        <p class="g-text reveal-up">
+          We commit to landing you at least <strong>5 qualified appointments inside 60 days</strong>. Enough to sign at least one new client. If your average client value is around $15K, one closed deal alone returns <strong>3-5x your investment</strong>.
+        </p>
+        <p class="g-text reveal-up">
+          If we miss the 5 qualified appointments in the first 60 days, we keep tuning targeting, lead gen, copy, and Clay enrichment. At our cost. Until we deliver.
+        </p>
+        <p class="g-text reveal-up">
+          After the first 2 months, you only continue from <strong>profit on the deals we book you</strong>. Month 3 only happens once we've already paid for ourselves.
+        </p>
+        <div class="g-pill reveal-up">You only keep paying once we've already paid for ourselves.</div>
+      </div>
+      <div class="g-right">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-week">Week 1</div>
+            <div class="tl-title">Strategy and setup</div>
+            <p>ICP refinement, market clarity, email and LinkedIn infrastructure.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 2</div>
+            <div class="tl-title">Campaign build</div>
+            <p>Custom messaging, list building, sequences, automation.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 3</div>
+            <div class="tl-title">Launch and test</div>
+            <p>Controlled batch testing, performance analysis, message tuning.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-week">Week 4+</div>
+            <div class="tl-title">Scale and tune</div>
+            <p>Scaled execution, weekly reviews, continuous testing, clear reporting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="section quote-section">
+  <div class="container">
+    <div class="quote-card reveal-up">
+      <div class="quote-mark">&ldquo;</div>
+      <p class="quote-text">
+        Brandly Studio built our cold email system from 0. Within 60 days of launching the campaign, we closed 3 new clients and added <span class="quote-num">$108K</span> in revenue from closed deals. The outreach copy actually sounds like it was written by hand, and it generated a lot of appointments. Prospects kinda liked the approach.
+      </p>
+      <div class="quote-author">
+        <div class="qa-avatar">DF</div>
+        <div>
+          <div class="qa-name">Daniel Fitzgerald</div>
+          <div class="qa-role">Founder, Global Growth Networks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow reveal-up"><span class="eyebrow-dash"></span> FAQs</div>
+      <h2 class="section-title reveal-up">Quick answers, <span class="grad">no fluff.</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" data-cursor="pointer">
+        <button class="faq-q"><span>How fast will I see results?</span><span class="faq-toggle"></span></button>
+        <div class="faq-a"><p>Month 1 is infrastructure warm-up plus ICP validation. Most clients see qualified appointments start landing in <strong>weeks 4-6 of the campaign</strong>, with a steady, predictable flow by month 2.</p></div>
+      </div>
+      <div class="faq-item" data-cursor="pointer">
+        <button class="faq-q"><span>Do I need to provide leads or copy?</span><span class="faq-toggle"></span></button>
+        <div class="faq-a"><p>No. This is fully done-for-you. We source the leads, write the copy, build the sequences, run the campaigns, and book the meetings on your calendar.</p></div>
+      </div>
+      <div class="faq-item" data-cursor="pointer">
+        <button class="faq-q"><span>What about deliverability?</span><span class="faq-toggle"></span></button>
+        <div class="faq-a"><p>We run on dedicated domains and inboxes, separate from your primary, with proper warm-up, SPF, DKIM, DMARC, and volume controls. Your main domain stays untouched.</p></div>
+      </div>
+      <div class="faq-item" data-cursor="pointer">
+        <button class="faq-q"><span>What kinds of B2B businesses do you work with?</span><span class="faq-toggle"></span></button>
+        <div class="faq-a"><p>B2B service businesses with a clear ICP and a $5K+ contract value. We've delivered for PPC agencies, Google Ads agencies, digital and growth marketing agencies, US private equity firms, and healthcare SaaS.</p></div>
+      </div>
+      <div class="faq-item" data-cursor="pointer">
+        <button class="faq-q"><span>Is there a long-term contract?</span><span class="faq-toggle"></span></button>
+        <div class="faq-a"><p>Just a 2-month minimum so we can warm up, launch, and test properly. After that, month-to-month.</p></div>
+      </div>
+      <div class="faq-item" data-cursor="pointer">
+        <button class="faq-q"><span>What's included in the tech stack cost?</span><span class="faq-toggle"></span></button>
+        <div class="faq-a"><p>Domains, inboxes, Apollo, Clay enrichment, OpenAI for personalization, ZeroBounce verification, Instantly and Smartlead. Billed at cost. You see every line item.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA banner -->
+<section class="cta-banner-section">
+  <div class="container">
+    <div class="cta-banner reveal-up" data-tilt>
+      <div class="cta-banner-left">
+        <div class="cta-banner-eyebrow"><span class="pulse"></span> Ready when you are</div>
+        <h3 class="cta-banner-title">Get a <span class="grad">free outbound audit</span> for your business.</h3>
+        <p class="cta-banner-sub">30-min strategy call. No commitment. We'll map your ICP and show you exactly how the system would work for you.</p>
+      </div>
+      <div class="cta-banner-right">
+        <a href="https://calendly.com/brandlystudio/growthcall" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-magnetic data-cursor="pointer">
+          <span>Book your free call</span> <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA + CALENDLY -->
+<section class="section cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-glow"></div>
+      <div class="eyebrow reveal-up"><span class="eyebrow-dash"></span> Ready to build it</div>
+      <h2 class="cta-title reveal-up">Pipeline you can <span class="grad">actually count on.</span></h2>
+      <p class="cta-sub reveal-up">Book a free 30-min strategy call. We'll audit your current outbound, map your ICP, and show you exactly how the system would work for your business.</p>
+      <div class="cta-trust reveal-up">
+        <span><span class="check">&#10003;</span> No commitment</span>
+        <span><span class="check">&#10003;</span> 30-min call</span>
+        <span><span class="check">&#10003;</span> Custom outbound audit</span>
+      </div>
+      <div class="calendly-wrap" id="calendlyWrap">
+        <div class="calendly-loading" id="calendlyLoading">
+          <div class="cl-spinner"></div>
+          <div class="cl-text">Loading your booking calendar</div>
+          <a href="https://calendly.com/brandlystudio/growthcall" target="_blank" rel="noopener" class="btn btn-primary btn-lg cl-fallback" data-cursor="pointer">
+            Open calendar in new tab <span class="arrow">&rarr;</span>
+          </a>
+        </div>
+        <div class="calendly-inline-widget"
+             data-url="https://calendly.com/brandlystudio/growthcall?hide_event_type_details=1&hide_gdpr_banner=1&background_color=131a14&text_color=e8efe6&primary_color=c4ff61"
+             style="min-width:320px;height:720px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <a href="#top" class="logo" data-magnetic data-cursor="pointer">
+        <img src="assets/logo.png" alt="Brandly Studio" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+        <span class="logo-mark" style="display:none;"></span>
+        <span class="logo-text">brandly<span class="logo-accent">studio</span></span>
+      </a>
+      <p>AI-powered outbound systems for B2B service businesses that want predictable revenue.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#process" data-cursor="pointer">Process</a>
+        <a href="#results" data-cursor="pointer">Results</a>
+        <a href="#pricing" data-cursor="pointer">Pricing</a>
+        <a href="#faq" data-cursor="pointer">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Get started</h5>
+        <a href="https://calendly.com/brandlystudio/growthcall" target="_blank" rel="noopener" data-cursor="pointer">Book a strategy call</a>
+        <a href="https://brandlystudio.com" target="_blank" rel="noopener" data-cursor="pointer">brandlystudio.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>&copy; 2026 Brandly Studio. All rights reserved.</span>
+    <span class="footer-status"><span class="pulse"></span> Onboarding new clients for Q2</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
